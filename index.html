@@ -196,13 +196,13 @@
 
       <div class="row" style="margin-top: 10px;">
         <label>Atur Margin Area Jawaban (%):</label>
-        <label>Atas <input id="mTop" type="number" value="18" min="0" max="50" style="width:62px" /></label>
-        <label>Bawah <input id="mBottom" type="number" value="90" min="50" max="100" style="width:62px" /></label>
-        <label>Kiri <input id="mLeft" type="number" value="12" min="0" max="50" style="width:62px" /></label>
-        <label>Kanan <input id="mRight" type="number" value="95" min="50" max="100" style="width:62px" /></label>
+        <label>Atas <input id="mTop" type="number" value="10" min="0" max="100" style="width:62px" /></label>
+        <label>Bawah <input id="mBottom" type="number" value="90" min="0" max="100" style="width:62px" /></label>
+        <label>Kiri <input id="mLeft" type="number" value="90" min="0" max="100" style="width:62px" /></label>
+        <label>Kanan <input id="mRight" type="number" value="10" min="0" max="100" style="width:62px" /></label>
       </div>
 
-      <div id="statusText" class="status-text">Status: Di HP, tekan "Foto LJK (Kamera HP)" untuk memotret langsung tanpa perlu GitHub.</div>
+      <div id="statusText" class="status-text">Status: Siap. Margin bawaan diatur ke Atas 10%, Bawah 90%, Kiri 90%, Kanan 10%.</div>
     </div>
 
     <div class="card">
@@ -241,7 +241,6 @@
   <script>
     const TOTAL_Q = 40;
     const OPTIONS = ["A", "B", "C", "D", "E"];
-    // Tata letak 40 soal: 4 kolom x 10 baris (10, 10, 10, 10)
     const COLS = 4;
     const ROWS = 10;
 
@@ -325,7 +324,7 @@
       const areaH = bottom - top;
       const colW = areaW / COLS;
       const rowH = areaH / ROWS;
-      const radius = Math.min(colW / (OPTIONS.length * 2.4), rowH * 0.32);
+      const radius = Math.max(3, Math.abs(Math.min(colW / (OPTIONS.length * 2.4), rowH * 0.32)));
 
       const bubbles = [];
       for (let col = 0; col < COLS; col++) {
@@ -342,7 +341,7 @@
               option: OPTIONS[o],
               x: cx,
               y: rowCenterY,
-              r: Math.max(3, radius)
+              r: radius
             });
           }
         }
